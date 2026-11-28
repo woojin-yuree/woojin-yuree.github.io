@@ -7,12 +7,12 @@ Reads  src/index.html      (the editable invitation page, same code as the claud
        src/fonts, src/bg, src/frames
 Writes site/index.html + site/og.jpg + site/.nojekyll  -> copy these three to the main branch root.
 
-Usage: python3 build.py [--base https://woojin1223.github.io/]
+Usage: python3 build.py [--base https://woojin-yuree.github.io/]
 """
 import json, re, base64, os, sys, shutil, mimetypes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = "https://woojin1223.github.io/"
+BASE = "https://woojin-yuree.github.io/"
 if "--base" in sys.argv:
     BASE = sys.argv[sys.argv.index("--base") + 1].rstrip("/") + "/"
 

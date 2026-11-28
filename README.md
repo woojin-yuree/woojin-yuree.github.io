@@ -2,7 +2,7 @@
 
 **청첩장의 본체는 claude.ai 청첩장 페이지입니다**: https://claude.ai/artifact/QgoaxXDo48XwD1BFAeXBgv (slug `bfd0e7d0-880a-475c-b3f9-bb3c57315393`). 모든 수정은 그 페이지(코드 `index.html`, 내용 데이터베이스 `invite/main`, 사진 자산)에서 합니다.
 
-이 브랜치는 그 본체를 배포할 때 가져온 **사본**과 빌드 도구입니다. `src/`, `data/`, `photos/`를 여기서 직접 고치지 않습니다. 하객이 보는 https://woojin1223.github.io/ 는 `main` 브랜치 루트의 `index.html`, `og.jpg`, `.nojekyll` 세 파일로, 배포 시점의 본체를 `build.py`로 렌더링한 결과일 뿐입니다(본체를 고쳐도 배포 전까지는 바뀌지 않음).
+이 브랜치는 그 본체를 배포할 때 가져온 **사본**과 빌드 도구입니다. `src/`, `data/`, `photos/`를 여기서 직접 고치지 않습니다. 하객이 보는 https://woojin-yuree.github.io/ 는 `main` 브랜치 루트의 `index.html`, `og.jpg`, `.nojekyll` 세 파일로, 배포 시점의 본체를 `build.py`로 렌더링한 결과일 뿐입니다(본체를 고쳐도 배포 전까지는 바뀌지 않음).
 
 ## 폴더 구성
 
