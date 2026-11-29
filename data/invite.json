@@ -16,21 +16,21 @@
     ],
     "groom": [
       {
-        "bank": "",
+        "bank": "우리은행",
         "name": "안우진",
-        "num": "",
+        "num": "1002-167-420822",
         "role": "신랑"
       },
       {
-        "bank": "",
+        "bank": "농협은행",
         "name": "안영택",
-        "num": "",
+        "num": "352-0816-9577-13",
         "role": "아버지"
       },
       {
-        "bank": "",
+        "bank": "농협은행",
         "name": "강필선",
-        "num": "",
+        "num": "821038-52-248109",
         "role": "어머니"
       }
     ]
@@ -44,13 +44,14 @@
     "couple": "우진과 유리 ",
     "groom": "WOOJIN",
     "interval": 1,
-    "inviteLine": "You are invited to the marriage of",
+    "inviteLine": "You are invited to the wedding of",
     "name1": "우진",
     "name2": "유리,",
     "reel": [
       "0f6039237f6adece1c3eae82fdae6e11",
-      "7819d1921411e36f090e693777548fb1",
-      "b5328d9df5e1ae261ac204c2cb5db1f8"
+      "b5328d9df5e1ae261ac204c2cb5db1f8",
+      "53cd94d8d1e465a6451ee3fd5c53c902",
+      "7819d1921411e36f090e693777548fb1"
     ],
     "tl": "SAVE OUR\nDATE",
     "tr": "LOTTE HOTEL WORLD\nSEOUL"
@@ -73,7 +74,7 @@
     "p1": "저희 두 사람이 함께 맞이하는 새로운 봄날,\n소중한 분들을 모시고 평생을 약속하려 합니다.",
     "p2": "새봄의 온기처럼 저희의 앞날이 빛날 수 있도록\n축복해 주시면 감사하겠습니다.",
     "sign": "안우진 · 박유리 드림",
-    "title": "초대합니다."
+    "title": "결혼합니다."
   },
   "hero": "b5328d9df5e1ae261ac204c2cb5db1f8",
   "labels": {
