@@ -98,8 +98,22 @@ body.editing .ph-tools{display:flex}
 .strip>.ph{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
 .strip-nav{display:flex;justify-content:center;gap:8px;margin-top:16px}
 .gal-strip{gap:6px;padding:0 28px;scroll-padding:0 28px}
-.gal-strip>.ph{flex:0 0 calc((100% - 12px)/3);aspect-ratio:2/3;scroll-snap-align:start}
+.gal-strip>.ph{flex:0 0 64%;aspect-ratio:2/3;scroll-snap-align:start}
+body.editing .strip-nav.only-edit{display:flex!important}
 .gal-strip .ph-tools{inset:auto 0 0 0;padding:4px;gap:3px;flex-wrap:nowrap;justify-content:center;background:oklch(0.985 0.008 88 / .9)}
+body:not(.editing) .gal-strip .ph.has{cursor:zoom-in}
+html.lb-open,html.lb-open body{overflow:hidden}
+#lb{position:fixed;inset:0;z-index:1000;display:flex;background:rgba(18,16,14,.95);animation:lbin .18s ease-out}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track.zoomed{overflow:hidden}
+.lb-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:56px 12px;box-sizing:border-box}
+.lb-slide img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.lb-slide.zoom{display:block;overflow:auto;padding:0}
+.lb-slide.zoom img{max-width:none;max-height:none;width:240%;cursor:zoom-out}
+.lb-x{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;background:none;color:#fff;font:300 32px/1 system-ui,sans-serif;cursor:pointer}
+.lb-n{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;color:rgba(255,255,255,.75);font:12px/1 var(--font-typewriter);letter-spacing:.08em;pointer-events:none}
 .gal-strip .ph-tools .btn{min-height:24px;min-width:0;padding:0 6px;font-size:11px;line-height:22px;white-space:nowrap;background:oklch(1 0 0 / .6)}
 /* location */
 .sec{padding:0 28px 96px}
@@ -240,7 +254,7 @@ function render(){
   </section>
   ${(editing||g.some(Boolean))?`<section class="album" data-n="05">${L("album","","h2","갤러리")}
     <div class="strip gal-strip" id="strip">${galTiles(g)}</div>
-    <div class="strip-nav"><button class="btn mini" data-act="prev" aria-label="이전 사진">‹</button><button class="btn mini" data-act="next" aria-label="다음 사진">›</button><button class="btn mini only-edit" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini only-edit" data-act="addg">+ 빈 칸</button></div>
+    <div class="strip-nav only-edit"><button class="btn mini" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini" data-act="addg">+ 빈 칸</button></div>
   </section>`:""}
   <section class="sec" data-n="06">${L("location","","h2")}
     <div class="venue">${T("venue.en","en")}${T("venue.ko","ko")}${T("venue.addr","addr")}</div>
@@ -314,6 +328,20 @@ document.addEventListener("click",async e=>{if(editing&&e.target.closest("[data-
   if(a==="addacc")S.accounts[b.dataset.side].push({role:"",name:"",bank:"",num:""});
   if(a==="delacc")S.accounts[b.dataset.side].splice(+b.dataset.i,1);
   render();save()});
+/* gallery lightbox (guests): tap a photo to see it full screen, swipe sideways, tap the photo to zoom in or out, × / background / Esc closes */
+function lbOpen(srcs,start){if(!srcs.length)return;document.getElementById("lb")?.remove();const lb=document.createElement("div");lb.id="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","사진 크게 보기");
+  lb.innerHTML=`<div class="lb-track">${srcs.map(u=>`<div class="lb-slide"><img src="${esc(u)}" alt=""></div>`).join("")}</div><button class="lb-x" aria-label="닫기">×</button><p class="lb-n"></p>`;
+  document.body.appendChild(lb);document.documentElement.classList.add("lb-open");
+  const tr=lb.querySelector(".lb-track"),n=lb.querySelector(".lb-n"),cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)),upd=()=>{n.textContent=(cur()+1)+" / "+srcs.length};
+  tr.scrollLeft=start*tr.clientWidth;upd();tr.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+  const unzoom=()=>{lb.querySelectorAll(".lb-slide.zoom").forEach(z=>z.classList.remove("zoom"));tr.classList.remove("zoomed")};
+  const close=()=>{lb.remove();document.documentElement.classList.remove("lb-open");document.removeEventListener("keydown",key)};
+  const go=d=>{unzoom();tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"})};
+  const key=e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)};
+  document.addEventListener("keydown",key);lb.querySelector(".lb-x").addEventListener("click",close);
+  lb.addEventListener("click",e=>{const img=e.target.closest(".lb-slide img");if(img){const sl=img.parentElement;if(sl.classList.contains("zoom")){unzoom();return}const r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;sl.classList.add("zoom");tr.classList.add("zoomed");requestAnimationFrame(()=>{sl.scrollLeft=fx*img.offsetWidth-sl.clientWidth/2;sl.scrollTop=fy*img.offsetHeight-sl.clientHeight/2});return}
+    if(!e.target.closest(".lb-x"))close()})}
+document.addEventListener("click",e=>{if(editing)return;const ph=e.target.closest(".gal-strip .ph.has");if(!ph||e.target.closest("button"))return;const tiles=[...document.querySelectorAll(".gal-strip .ph.has")];lbOpen(tiles.map(t=>t.querySelector("img")?.src||"").filter(Boolean),Math.max(0,tiles.indexOf(ph)))});
 let filesTo="reel";
 /* photos are resized in the browser before upload (long side 1600px, JPEG) so they stay light for guests and for publishing */
 async function shrink(f){try{if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))return f;const bm=await createImageBitmap(f,{imageOrientation:"from-image"});const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(!b||b.size>=f.size&&k===1&&/jpe?g/i.test(f.type))return f;return new File([b],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"})}catch(e){return f}}
