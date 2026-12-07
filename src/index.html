@@ -97,6 +97,10 @@ body.editing .ph-tools{display:flex}
 .strip::-webkit-scrollbar{display:none}
 .strip>.ph{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
 .strip-nav{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.gal-strip{gap:6px;padding:0 28px;scroll-padding:0 28px}
+.gal-strip>.ph{flex:0 0 calc((100% - 12px)/3);aspect-ratio:2/3;scroll-snap-align:start}
+.gal-strip .ph-tools{inset:auto 0 0 0;padding:4px;gap:3px;flex-wrap:nowrap;justify-content:center;background:oklch(0.985 0.008 88 / .9)}
+.gal-strip .ph-tools .btn{min-height:24px;min-width:0;padding:0 6px;font-size:11px;line-height:22px;white-space:nowrap;background:oklch(1 0 0 / .6)}
 /* location */
 .sec{padding:0 28px 96px}
 .venue{text-align:center}.venue .en{font:14px/20px var(--font-typewriter);letter-spacing:.025em}
@@ -208,6 +212,8 @@ function acc(side,lk){const rows=S.accounts[side]||[];
 const LINK=(href,inner)=>editing?`<div class="btn">${inner}</div>`:`<a class="btn" href="${href}" target="_blank" rel="noopener">${inner}</a>`;
 const BTN=(act,inner)=>editing?`<div class="btn">${inner}</div>`:`<button class="btn" data-act="${act}">${inner}</button>`;
 function applyStyle(el){const st=S.style[el.dataset.k];el.style.translate=st&&(st.dx||st.dy)?`${st.dx||0}px ${st.dy||0}px`:"";el.style.fontSize=st&&st.fs?st.fs+"px":"";el.style.lineHeight=st&&st.fs&&st.lh?String(st.lh):""}
+/* gallery: one row of 2:3 photos with thin gaps, swiped sideways */
+const galTiles=g=>g.map((id,i)=>(!editing&&!id)?"":photo("gallery."+i,"gt",String(i+1),"",`<button class="btn mini" data-act="galL" data-i="${i}" aria-label="앞으로">‹</button><button class="btn mini" data-act="galR" data-i="${i}" aria-label="뒤로">›</button><button class="btn mini" data-act="delg" data-i="${i}" aria-label="삭제">×</button>`)).join("");
 function render(){
   const g=S.gallery;
   $("app").innerHTML=`
@@ -232,9 +238,9 @@ function render(){
     <div class="cal">${cal()}</div>
     ${editing?L("ddayMsg","dday-msg","p"):`<p class="dday-msg" id="ddmsg"></p>`}<div class="count">${["d","h","m","s"].map((u,i)=>`<div><b id="c${i}">00</b>${L(u,"","small")}</div>`).join("")}</div>
   </section>
-  ${(editing||g.some(Boolean))?`<section class="album" data-n="05">${L("album","","h2")}
-    <div class="strip" id="strip">${g.map((id,i)=>photo("gallery."+i,"","gallery "+(i+1),"gallery-"+(i+1)+".jpg",`<button class="btn mini" data-act="delg" data-i="${i}">삭제</button>`)).join("")}</div>
-    <div class="strip-nav"><button class="btn mini" data-act="prev" aria-label="이전 사진">‹</button><button class="btn mini" data-act="next" aria-label="다음 사진">›</button><button class="btn mini only-edit" data-act="addg">+ 사진 칸 추가</button></div>
+  ${(editing||g.some(Boolean))?`<section class="album" data-n="05">${L("album","","h2","갤러리")}
+    <div class="strip gal-strip" id="strip">${galTiles(g)}</div>
+    <div class="strip-nav"><button class="btn mini" data-act="prev" aria-label="이전 사진">‹</button><button class="btn mini" data-act="next" aria-label="다음 사진">›</button><button class="btn mini only-edit" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini only-edit" data-act="addg">+ 빈 칸</button></div>
   </section>`:""}
   <section class="sec" data-n="06">${L("location","","h2")}
     <div class="venue">${T("venue.en","en")}${T("venue.ko","ko")}${T("venue.addr","addr")}</div>
@@ -291,14 +297,16 @@ document.addEventListener("focusout",e=>{const k=e.target.closest?.("[data-k]");
 document.addEventListener("keydown",e=>{const k=e.target.closest?.("[data-k]");if(!k)return;if(e.key==="Escape"){k.blur();hideTb();return}
   if(editing&&e.altKey&&e.key.startsWith("Arrow")){e.preventDefault();snap();const st=stOf(k.dataset.k),d=e.shiftKey?10:1;if(e.key==="ArrowLeft")st.dx=(st.dx||0)-d;if(e.key==="ArrowRight")st.dx=(st.dx||0)+d;if(e.key==="ArrowUp")st.dy=(st.dy||0)-d;if(e.key==="ArrowDown")st.dy=(st.dy||0)+d;applyStyle(k);placeTb(k);save()}});
 document.addEventListener("click",async e=>{if(editing&&e.target.closest("[data-k]"))return;const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
-  if(a==="prev"||a==="next"){const s=$("strip");s.scrollBy({left:(a==="next"?1:-1)*s.clientWidth*.8,behavior:"smooth"});return}
+  if(a==="prev"||a==="next"){const s=$("strip");{const pg=s.querySelector(".ph");s.scrollBy({left:(a==="next"?1:-1)*(pg?pg.offsetWidth+6:s.clientWidth*.8),behavior:"smooth"})};return}
   if(a==="copy"){copy(b.dataset.v);return}
   if(a==="copylink"){copy(link());return}
   if(a==="share"){try{await navigator.share({title:document.title,url:link()})}catch(err){copy(link())}return}
   if(!editing)return;
   if(a==="pick"){if(!assets){toast("사진 올리기는 편집 권한이 있을 때만 돼요");return}target=b.dataset.key;$("file").click();return}
   snap();
-  if(a==="reelAdd"){if(!assets){toast("사진 올리기는 편집 권한이 있을 때만 돼요");return}$("files").click();undo.pop();return}
+  if(a==="reelAdd"){if(!assets){toast("사진 올리기는 편집 권한이 있을 때만 돼요");return}filesTo="reel";$("files").click();undo.pop();return}
+  if(a==="galAdd"){if(!assets){toast("사진 올리기는 편집 권한이 있을 때만 돼요");return}filesTo="gallery";$("files").click();undo.pop();return}
+  if(a==="galL"||a==="galR"){const i=+b.dataset.i,j=i+(a==="galL"?-1:1),r=S.gallery;if(j<0||j>=r.length){undo.pop();return}[r[i],r[j]]=[r[j],r[i]]}
   if(a==="reelDel")S.cover.reel.splice(+b.dataset.i,1);
   if(a==="reelL"||a==="reelR"){const i=+b.dataset.i,j=i+(a==="reelL"?-1:1),r=S.cover.reel;if(j<0||j>=r.length){undo.pop();return}[r[i],r[j]]=[r[j],r[i]]}
   if(a==="addg")S.gallery.push(null);
@@ -306,11 +314,14 @@ document.addEventListener("click",async e=>{if(editing&&e.target.closest("[data-
   if(a==="addacc")S.accounts[b.dataset.side].push({role:"",name:"",bank:"",num:""});
   if(a==="delacc")S.accounts[b.dataset.side].splice(+b.dataset.i,1);
   render();save()});
+let filesTo="reel";
+/* photos are resized in the browser before upload (long side 1600px, JPEG) so they stay light for guests and for publishing */
+async function shrink(f){try{if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))return f;const bm=await createImageBitmap(f,{imageOrientation:"from-image"});const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(!b||b.size>=f.size&&k===1&&/jpe?g/i.test(f.type))return f;return new File([b],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"})}catch(e){return f}}
 $("files").addEventListener("change",async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;snap();let n=0;
-  for(const f of fs){status(`사진 올리는 중… ${++n}/${fs.length}`);try{const r=await assets.upload(f);S.cover.reel.push(r.id)}catch(err){toast("올리지 못한 사진이 있어요 (20MB 이하 이미지)")}}
+  for(const f of fs){status(`사진 올리는 중… ${++n}/${fs.length}`);try{const r=await assets.upload(await shrink(f));if(filesTo==="gallery"){const k=S.gallery.indexOf(null);if(k>=0)S.gallery[k]=r.id;else S.gallery.push(r.id)}else S.cover.reel.push(r.id)}catch(err){toast("올리지 못한 사진이 있어요 (20MB 이하 이미지)")}}
   render();save()});
 $("file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f||!target)return;status("사진 올리는 중…");
-  try{const r=await assets.upload(f);snap();setp(target,r.id);render();save()}catch(err){status("사진 올리기 실패");toast("사진을 올리지 못했어요 (20MB 이하 이미지)")}});
+  try{const r=await assets.upload(await shrink(f));snap();setp(target,r.id);render();save()}catch(err){status("사진 올리기 실패");toast("사진을 올리지 못했어요 (20MB 이하 이미지)")}});
 [["f-int","cover.interval"],["f-when","when"],["f-url","shareUrl"],["f-kakao","venue.kakao"],["f-naver","venue.naver"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{snap();setp(k,e.target.value);render();save()}));
 $("b-edit").addEventListener("click",()=>{editing=!editing;if(!editing)hideTb();document.body.classList.toggle("editing",editing);$("b-edit").textContent=editing?"편집 마치기":"편집하기";status(editing?"글자·사진을 눌러 편집":"");syncPanel();render()});
 $("b-undo").addEventListener("click",()=>{const p=undo.pop();if(!p){toast("되돌릴 내용이 없어요");return}S=JSON.parse(p);syncPanel();render();save()});
@@ -334,7 +345,7 @@ function mapMount(){const slot=$("mapSlot");if(!slot)return;const key=String(S.v
   mapSig=sig;mapNode=document.createElement("div");mapNode.className="map-box";mapNode.innerHTML=`<div id="daumRoughmapContainer${esc(ts)}" class="root_daum_roughmap root_daum_roughmap_landing"></div>`;slot.prepend(mapNode);
   const node=mapNode;mapLoad().then(()=>{if(node!==mapNode)return;new daum.roughmap.Lander({timestamp:ts,key:key,mapWidth:String(Math.round(slot.clientWidth)||424),mapHeight:"240"}).render()}).catch(()=>{if(node===mapNode)node.innerHTML=`<p class="map-off">지도는 공개 청첩장 페이지에서 표시됩니다</p>`})}
 function coupleSplit(){const c=S.cover;if(!c||c.name1!=null)return;const m=/^(\S+?)(과|와)\s+(.+)$/.exec(String(c.couple||"").trim());if(m){c.name1=m[1];c.conj=m[2];c.name2=m[3]}else{c.name1=String(c.couple||"").trim();c.conj="";c.name2=""}}
-{const _render=render;render=function(){coupleSplit();_render();mapMount()}}
+{const _render=render;render=function(){coupleSplit();if(!S.galleryCap||typeof S.galleryCap!=="object")S.galleryCap={};_render();mapMount()}}
 /* keep the 480px design identical on every phone: scale the whole column instead of reflowing it */
 const ZOOM=()=>Math.min(1,(document.documentElement.clientWidth||innerWidth)/480);
 function fit(){const z=ZOOM();document.documentElement.style.setProperty("--z",z);$("app").style.zoom=z===1?"":z}

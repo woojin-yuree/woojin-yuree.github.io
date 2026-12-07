@@ -62,9 +62,12 @@
     "time": ""
   },
   "gallery": [
-    null,
-    null,
-    null
+    "f5386509d92497f60ca7c55c91b135e0",
+    "2881077c1e1bbeb60bd1296b386abc14",
+    "28d4c90dc578b8fa58ead25cdb0bf0e5",
+    "fea557f45c1338ae3bf8ceeb1cd3cfb3",
+    "dc55c5f9ef4a374b642b549e2f9fd89b",
+    "a4d44221a9d007bd2a112d3d316aeb87"
   ],
   "greet": {
     "brideName": "박유리",
@@ -79,7 +82,7 @@
   "hero": "b5328d9df5e1ae261ac204c2cb5db1f8",
   "labels": {
     "account": "마음 전해주시는 곳",
-    "album": "",
+    "album": "갤러리",
     "brideAcc": "신부측 계좌번호",
     "copyBtn": "링크 복사",
     "d": "DAY",
@@ -234,5 +237,6 @@
     "capR": "Lotte Hotel World",
     "small": "Wedding\nDay"
   },
-  "when": "2027-03-07T12:00"
+  "when": "2027-03-07T12:00",
+  "galleryCap": {}
 }
