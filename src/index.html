@@ -92,7 +92,7 @@ body.editing .ph-tools{display:flex}
 .dday-msg{margin-top:24px;font:14px/24px var(--font-sans);color:var(--ink)}.dday-msg b{font-weight:400;color:var(--primary)}
 .count small{font-size:8px;line-height:12px;color:var(--muted-foreground)}
 /* album */
-.album{padding:48px 0}
+.album{padding:0 0 96px}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 28px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip>.ph{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
@@ -102,6 +102,8 @@ body.editing .ph-tools{display:flex}
 body.editing .strip-nav.only-edit{display:flex!important}
 .gal-strip .ph-tools{inset:auto 0 0 0;padding:4px;gap:3px;flex-wrap:nowrap;justify-content:center;background:oklch(0.985 0.008 88 / .9)}
 body:not(.editing) .gal-strip .ph.has{cursor:zoom-in}
+/* guests: no long-press save menu or dragging on photos (a deterrent; screenshots still work) */
+body:not(.editing) img,#lb img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 html.lb-open,html.lb-open body{overflow:hidden}
 #lb{position:fixed;inset:0;z-index:1000;display:flex;background:rgba(18,16,14,.95);animation:lbin .18s ease-out}
 @keyframes lbin{from{opacity:0}to{opacity:1}}
@@ -252,16 +254,16 @@ function render(){
     <div class="cal">${cal()}</div>
     ${editing?L("ddayMsg","dday-msg","p"):`<p class="dday-msg" id="ddmsg"></p>`}<div class="count">${["d","h","m","s"].map((u,i)=>`<div><b id="c${i}">00</b>${L(u,"","small")}</div>`).join("")}</div>
   </section>
-  ${(editing||g.some(Boolean))?`<section class="album" data-n="05">${L("album","","h2","갤러리")}
-    <div class="strip gal-strip" id="strip">${galTiles(g)}</div>
-    <div class="strip-nav only-edit"><button class="btn mini" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini" data-act="addg">+ 빈 칸</button></div>
-  </section>`:""}
-  <section class="sec" data-n="06">${L("location","","h2")}
+  <section class="sec" data-n="05">${L("location","","h2")}
     <div class="venue">${T("venue.en","en")}${T("venue.ko","ko")}${T("venue.addr","addr")}</div>
     <div class="map" id="mapSlot">${editing?`<p class="map-ed"><span class="k">카카오맵 key</span>${T("venue.mapKey","","span","지도 퍼가기 key")}<span class="k">timestamp</span>${T("venue.mapTs","","span","지도 퍼가기 timestamp")}</p>`:""}</div>
     <div class="row2">${LINK("https://map.kakao.com/link/search/"+encodeURIComponent(S.venue.kakao),PIN+L("kakao"))}${LINK("https://map.naver.com/p/search/"+encodeURIComponent(S.venue.naver),PIN+L("naver"))}</div>
     <div class="info"><p>${L("parking","k")}<span class="pl" data-k="venue.parking">${esc(S.venue.parking)}</span></p><p>${L("transit","k")}<span class="pl" data-k="venue.transit">${esc(S.venue.transit)}</span></p></div>
   </section>
+  ${(editing||g.some(Boolean))?`<section class="album" data-n="06">${L("album","","h2","갤러리")}
+    <div class="strip gal-strip" id="strip">${galTiles(g)}</div>
+    <div class="strip-nav only-edit"><button class="btn mini" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini" data-act="addg">+ 빈 칸</button></div>
+  </section>`:""}
   <section class="sec notice" data-n="07">${L("notice","","h2")}<img class="orn" src="${ORN}" alt="">${T("notice.p1")}${T("notice.p2")}</section>
   <section class="sec" data-n="08">${L("account","","h2")}${acc("groom","groomAcc")}${acc("bride","brideAcc")}</section>
   <section class="share" data-n="09">${L("share","lab","p")}
@@ -342,6 +344,7 @@ function lbOpen(srcs,start){if(!srcs.length)return;document.getElementById("lb")
   lb.addEventListener("click",e=>{const img=e.target.closest(".lb-slide img");if(img){const sl=img.parentElement;if(sl.classList.contains("zoom")){unzoom();return}const r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;sl.classList.add("zoom");tr.classList.add("zoomed");requestAnimationFrame(()=>{sl.scrollLeft=fx*img.offsetWidth-sl.clientWidth/2;sl.scrollTop=fy*img.offsetHeight-sl.clientHeight/2});return}
     if(!e.target.closest(".lb-x"))close()})}
 document.addEventListener("click",e=>{if(editing)return;const ph=e.target.closest(".gal-strip .ph.has");if(!ph||e.target.closest("button"))return;const tiles=[...document.querySelectorAll(".gal-strip .ph.has")];lbOpen(tiles.map(t=>t.querySelector("img")?.src||"").filter(Boolean),Math.max(0,tiles.indexOf(ph)))});
+["contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(editing&&!e.target.closest("#lb"))return;if(e.target.closest("img,.ph,#lb,.stack,.print"))e.preventDefault()},{capture:true}));
 let filesTo="reel";
 /* photos are resized in the browser before upload (long side 1600px, JPEG) so they stay light for guests and for publishing */
 async function shrink(f){try{if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)&&!/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name))return f;const bm=await createImageBitmap(f,{imageOrientation:"from-image"});const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(!b||b.size>=f.size&&k===1&&/jpe?g/i.test(f.type))return f;return new File([b],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"})}catch(e){return f}}
