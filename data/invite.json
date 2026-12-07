@@ -39,7 +39,7 @@
     "bl": "MARCH 7,\n2027 12:00 PM",
     "br": "WOOJIN\nYUREE",
     "bride": "",
-    "caption": "2027년 3월 7일 오후 12시, \n결혼합니다. ",
+    "caption": "2027년 3월 7일 오후 12시\n결혼합니다. ",
     "conj": "과",
     "couple": "우진과 유리 ",
     "groom": "WOOJIN",
@@ -64,11 +64,13 @@
   "gallery": [
     "f5386509d92497f60ca7c55c91b135e0",
     "fac727ff11dfeaebf77411c735eebc5d",
-    "28d4c90dc578b8fa58ead25cdb0bf0e5",
     "fea557f45c1338ae3bf8ceeb1cd3cfb3",
+    "28d4c90dc578b8fa58ead25cdb0bf0e5",
+    "a05a1bc8c62c3eb3f0ffa522db6101f0",
     "dc55c5f9ef4a374b642b549e2f9fd89b",
     "a4d44221a9d007bd2a112d3d316aeb87",
-    "6dfd0e799a6889532acdf628a9766ca8"
+    "6dfd0e799a6889532acdf628a9766ca8",
+    "f13de629ac9e6b6b746a79c8d3efe581"
   ],
   "greet": {
     "brideName": "박유리",
