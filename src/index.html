@@ -100,6 +100,7 @@ body.editing .ph-tools{display:flex}
 .gal-strip{gap:6px;padding:0 28px;scroll-padding:0 28px}
 .gal-strip>.ph{flex:0 0 64%;aspect-ratio:2/3;scroll-snap-align:start}
 body.editing .strip-nav.only-edit{display:flex!important}
+body:not(.editing) .notice .pl:empty{display:none}
 .gal-strip .ph-tools{inset:auto 0 0 0;padding:4px;gap:3px;flex-wrap:nowrap;justify-content:center;background:oklch(0.985 0.008 88 / .9)}
 body:not(.editing) .gal-strip .ph.has{cursor:zoom-in}
 /* guests: no long-press save menu or dragging on photos (a deterrent; screenshots still work) */
@@ -264,7 +265,7 @@ function render(){
     <div class="strip gal-strip" id="strip">${galTiles(g)}</div>
     <div class="strip-nav only-edit"><button class="btn mini" data-act="galAdd">+ 사진 추가 (여러 장)</button><button class="btn mini" data-act="addg">+ 빈 칸</button></div>
   </section>`:""}
-  <section class="sec notice" data-n="07">${L("notice","","h2")}<img class="orn" src="${ORN}" alt="">${T("notice.p1")}${T("notice.p2")}</section>
+  <section class="sec notice" data-n="07">${L("notice","","h2")}<img class="orn" src="${ORN}" alt="">${T("notice.p0","","p","안내 첫 문단 (선택)")}${T("notice.p1")}${T("notice.p2")}</section>
   <section class="sec" data-n="08">${L("account","","h2")}${acc("groom","groomAcc")}${acc("bride","brideAcc")}</section>
   <section class="share" data-n="09">${L("share","lab","p")}
     <div class="row2" style="margin:0">${BTN("share",L("shareBtn"))}${BTN("copylink",L("copyBtn"))}</div>
