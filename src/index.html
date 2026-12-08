@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),2600)</script>
+<script>document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),3300)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우진 · 유리 청첩장</title>
@@ -49,9 +49,16 @@ h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);color:var(--ink);tex
 body:not(.editing) .couple3 .pl:empty{display:none}
 /* P01 entrance: invite line rises in, names follow (plays once on load; html.intro is removed after it ends) */
 @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-html.intro body:not(.editing) .cover .inv1{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .2s both}
-html.intro body:not(.editing) .cover .couple3{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .65s both}
-@media (prefers-reduced-motion:reduce){html.intro body .cover .inv1,html.intro body .cover .couple3{animation:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+html.intro body:not(.editing) .cover::before{animation:fadeIn 1.4s ease-out both}
+html.intro body:not(.editing) .cover>.corners:first-child{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .15s both}
+html.intro body:not(.editing) .cover .inv1{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .35s both}
+html.intro body:not(.editing) .cover .couple3{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .7s both}
+html.intro body:not(.editing) .cover .stack{animation:riseIn 1.3s cubic-bezier(.22,.61,.36,1) 1s both}
+html.intro body:not(.editing) .cover .cap{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) 1.3s both}
+html.intro body:not(.editing) .cover>.corners:last-of-type{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) 1.5s both}
+html.intro body:not(.editing) .cover .scroll-hint{animation:fadeIn 1s ease-out 1.9s both}
+@media (prefers-reduced-motion:reduce){html.intro body .cover *,html.intro body .cover::before{animation:none!important}}
 /* couple names: AozoraMincho Medium (Shippori Mincho 500 stands in until the font file is embedded) */
 .couple3 .inv2,.couple3 .conj2{font:500 27px/1 "AozoraMincho","Aozora Mincho","Shippori Mincho","Noto Serif",Georgia,serif;letter-spacing:.01em;color:var(--ink)}
 .stack{position:relative;width:min(88%,390px);aspect-ratio:1280/1017;margin:8px auto}
