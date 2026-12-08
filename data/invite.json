@@ -39,14 +39,14 @@
     "bl": "MARCH 7,\n2027 12:00 PM",
     "br": "WOOJIN\nYUREE",
     "bride": "",
-    "caption": "2027년 3월 7일 오후 12시\n결혼합니다. ",
-    "conj": "과",
-    "couple": "우진과 유리 ",
+    "caption": "2027년 3월 7일 오후 12시\n우진과 유리, 결혼합니다.",
+    "conj": "&",
+    "couple": "Woojin & Yuree",
     "groom": "WOOJIN",
     "interval": "1.3",
     "inviteLine": "You are invited to the wedding of",
-    "name1": "우진",
-    "name2": "유리,",
+    "name1": "Woojin",
+    "name2": "Yuree",
     "reel": [
       "0f6039237f6adece1c3eae82fdae6e11",
       "bc62a6245c9c630422133481d571ff74",
@@ -72,6 +72,7 @@
     "6dfd0e799a6889532acdf628a9766ca8",
     "f13de629ac9e6b6b746a79c8d3efe581"
   ],
+  "galleryCap": {},
   "greet": {
     "brideName": "박유리",
     "brideParents": "박태관 · 손효주의 딸",
@@ -80,7 +81,7 @@
     "p1": "저희 두 사람이 함께 맞이하는 새로운 봄날,\n소중한 분들을 모시고 평생을 약속하려 합니다.",
     "p2": "새봄의 온기처럼 저희의 앞날이 빛날 수 있도록\n축복해 주시면 감사하겠습니다.",
     "sign": "안우진 · 박유리 드림",
-    "title": "결혼합니다."
+    "title": "초대합니다."
   },
   "hero": "b5328d9df5e1ae261ac204c2cb5db1f8",
   "labels": {
@@ -132,8 +133,8 @@
       "lh": 1
     },
     "cover.conj": {
-      "dx": -4,
-      "dy": 1
+      "dx": 0,
+      "dy": 0
     },
     "cover.couple": {
       "dx": 0,
@@ -143,7 +144,15 @@
     },
     "cover.inviteLine": {
       "dx": 0,
-      "dy": -8
+      "dy": -4
+    },
+    "cover.name1": {
+      "fs": 34,
+      "lh": 1
+    },
+    "cover.name2": {
+      "fs": 34,
+      "lh": 1
     },
     "cover.tl": {
       "fs": 12,
@@ -194,12 +203,16 @@
       "lh": 2
     },
     "labels.parking": {
-      "fs": 14,
+      "fs": 15,
       "lh": 1.667
     },
     "labels.transit": {
-      "fs": 14,
+      "fs": 15,
       "lh": 1.667
+    },
+    "notice.p0": {
+      "fs": 15,
+      "lh": 2.286
     },
     "notice.p1": {
       "fs": 15,
@@ -214,16 +227,12 @@
       "lh": 1.667
     },
     "venue.parking": {
-      "fs": 13,
+      "fs": 14,
       "lh": 1.667
     },
     "venue.transit": {
-      "fs": 13,
+      "fs": 14,
       "lh": 1.667
-    },
-    "notice.p0": {
-      "fs": 15,
-      "lh": 2.286
     }
   },
   "venue": {
@@ -245,6 +254,5 @@
     "capR": "Lotte Hotel World",
     "small": "Wedding\nDay"
   },
-  "when": "2027-03-07T12:00",
-  "galleryCap": {}
+  "when": "2027-03-07T12:00"
 }

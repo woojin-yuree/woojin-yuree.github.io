@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>document.documentElement.classList.add("intro");setTimeout(()=>document.documentElement.classList.remove("intro"),2600)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우진 · 유리 청첩장</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:opsz,wght@6..72,300&family=Playfair+Display:ital,wght@0,400;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:opsz,wght@6..72,300&family=Playfair+Display:ital,wght@0,400;1,400&family=Gowun+Batang:wght@400;700&family=Shippori+Mincho:wght@500&display=swap">
 <style>
 /* VOICE: tender, quiet, formal — the Wooyouweddingday design system as-is
    IDEA: a typed letter on ivory paper, one column you scroll like a folded card
@@ -13,7 +14,7 @@
    COLOUR and TYPE: background/paper/ink + one deep green primary (#1d4a32); Noto Serif for English, Newsreader Light for the couple names, Pretendard Regular for Korean
    LAYOUT: 480px column, 28px sides, 96px air between sections, square corners; editor tools float only for editors */
 :root{color-scheme:light;
-  --background:oklch(0.972 0.012 88);--paper:oklch(0.985 0.008 88);--muted:oklch(0.925 0.015 85);
+  --background:oklch(0.982 0.009 88);--paper:oklch(0.985 0.008 88);--muted:oklch(0.925 0.015 85);
   --ink:oklch(0.255 0.014 55);--ink-soft:oklch(0.255 0.014 55 / .85);--muted-foreground:oklch(0.53 0.025 45);
   --primary:oklch(0.37 0.065 158);--border:oklch(0.405 0.04 35 / .2);--panel:oklch(1 0 0 / .75);--button-fill:oklch(1 0 0 / .2);
   /* all Latin text: Noto Serif; Hangul: Pretendard */
@@ -23,8 +24,8 @@
 html{background:var(--background)}
 body{margin:0;color:var(--ink);font:14px/20px var(--font-sans);overflow-x:clip}
 /* paper texture (bg/paper.jpg) at 30% over the ivory ground */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("bg/paper.jpg") center/cover no-repeat;opacity:.3;pointer-events:none}
-  background:var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("bg/paper.jpg") center/cover no-repeat;opacity:.2;pointer-events:none}
+  background:var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .col{position:relative;max-width:480px;margin:0 auto;min-height:100vh;background:oklch(0.972 0.012 88 / .35);border-inline:1px solid oklch(0.37 0.065 158 / .1);box-shadow:0 0 60px oklch(0.255 0.014 55 / .08)}
 .tw{font-family:var(--font-typewriter)}.mono{font-family:var(--font-mono)}
 .pl{white-space:pre-line}
@@ -32,7 +33,7 @@ p{margin:0}
 h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);color:var(--ink);text-transform:lowercase;text-align:center;margin:0 0 32px}
 .eyebrow{font:10px/1.45 var(--font-typewriter);text-transform:uppercase;color:var(--primary)}
 /* cover */
-.cover{position:relative;min-height:calc(100svh / var(--z,1));padding:28px;display:grid;grid-template-rows:auto 1fr auto}
+.cover{position:relative;min-height:calc(100svh / var(--z,1));padding:38px;display:grid;grid-template-rows:auto 1fr auto}
 .corners{display:flex;justify-content:space-between;gap:16px}.corners .r{text-align:right}
 .mid{display:grid;place-items:center;align-content:center;gap:12px;padding:40px 0}
 .name{font:28px/1 var(--font-typewriter);color:var(--primary);text-transform:uppercase;margin:0}
@@ -46,7 +47,17 @@ h2{font:700 24px/32px "Gowun Batang",var(--font-typewriter);color:var(--ink);tex
 .couple3{display:flex;justify-content:center;align-items:baseline;gap:6px}
 .couple3 .conj2{font:700 21px/1 "Gowun Batang","Noto Serif",Georgia,serif;color:var(--ink)}
 body:not(.editing) .couple3 .pl:empty{display:none}
+/* P01 entrance: invite line rises in, names follow (plays once on load; html.intro is removed after it ends) */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.intro body:not(.editing) .cover .inv1{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .2s both}
+html.intro body:not(.editing) .cover .couple3{animation:riseIn 1.2s cubic-bezier(.22,.61,.36,1) .65s both}
+@media (prefers-reduced-motion:reduce){html.intro body .cover .inv1,html.intro body .cover .couple3{animation:none}}
+/* couple names: AozoraMincho Medium (Shippori Mincho 500 stands in until the font file is embedded) */
+.couple3 .inv2,.couple3 .conj2{font:500 27px/1 "AozoraMincho","Aozora Mincho","Shippori Mincho","Noto Serif",Georgia,serif;letter-spacing:.01em;color:var(--ink)}
 .stack{position:relative;width:min(88%,390px);aspect-ratio:1280/1017;margin:8px auto}
+/* P01: blind-embossed dot frame (형압) */
+.cover::before{content:"";position:absolute;inset:18px;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.9' cy='5.1' r='1.45' fill='%235a4b37' fill-opacity='.28'/%3E%3Ccircle cx='4.1' cy='4.1' r='1.35' fill='%23ffffff' fill-opacity='.95'/%3E%3Ccircle cx='4.5' cy='4.6' r='1.15' fill='%23f1ece4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.9' cy='5.1' r='1.45' fill='%235a4b37' fill-opacity='.28'/%3E%3Ccircle cx='4.1' cy='4.1' r='1.35' fill='%23ffffff' fill-opacity='.95'/%3E%3Ccircle cx='4.5' cy='4.6' r='1.15' fill='%23f1ece4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.9' cy='5.1' r='1.45' fill='%235a4b37' fill-opacity='.28'/%3E%3Ccircle cx='4.1' cy='4.1' r='1.35' fill='%23ffffff' fill-opacity='.95'/%3E%3Ccircle cx='4.5' cy='4.6' r='1.15' fill='%23f1ece4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.9' cy='5.1' r='1.45' fill='%235a4b37' fill-opacity='.28'/%3E%3Ccircle cx='4.1' cy='4.1' r='1.35' fill='%23ffffff' fill-opacity='.95'/%3E%3Ccircle cx='4.5' cy='4.6' r='1.15' fill='%23f1ece4'/%3E%3C/svg%3E");background-size:9px 9px;background-repeat:space no-repeat,space no-repeat,no-repeat space,no-repeat space;background-position:top,bottom,left,right}
+.cover>*{position:relative;z-index:1}
 .cover .cap{width:min(88%,390px);margin:4px auto 0;font:400 14px/1.7 "Gowun Batang","Noto Serif",Georgia,serif;color:var(--ink);text-align:center}
 body:not(.editing) .cover .cap:empty{display:none}
 /* real instax-wide scan as the frame (frames/instax-wide.webp, window cut out); the photo sits under the window */
@@ -63,7 +74,7 @@ body.editing .reel-ed{display:flex}
 .reel-ed .ctl{display:flex;gap:2px}.reel-ed .ctl .btn{min-height:24px;padding:0 6px;font-size:11px}
 @media (prefers-reduced-motion:reduce){.print.drop{animation:none}}
 .hero{width:236px;max-width:100%;aspect-ratio:813/603}.hero img{object-position:50% 45%}.square img{object-position:50% 60%}
-.scroll-hint{position:absolute;left:50%;bottom:12px;translate:-50% 0;color:var(--muted-foreground);animation:bounce 1.5s ease-in-out infinite}
+.scroll-hint{position:absolute;left:50%;bottom:34px;translate:-50% 0;color:var(--muted-foreground);animation:bounce 1.5s ease-in-out infinite}
 @keyframes bounce{0%,100%{opacity:.45;transform:none}50%{opacity:1;transform:translateY(10px)}}
 /* photos */
 .ph{position:relative;display:grid;place-items:center;overflow:hidden;background:oklch(0.925 0.015 85 / .5);border:1px dashed oklch(0.255 0.014 55 / .2)}
