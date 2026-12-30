@@ -61,6 +61,28 @@
     "month": "2027년 3월 7일 일요일, 12:00 PM",
     "time": ""
   },
+  "endStyle": {
+    "caption": {
+      "dx": 0,
+      "dy": -0.3,
+      "s": 1.06
+    },
+    "invite": {
+      "dx": 0,
+      "dy": -6,
+      "s": 1
+    },
+    "names": {
+      "dx": 0,
+      "dy": -1.8,
+      "s": 1
+    },
+    "photo": {
+      "dx": 0,
+      "dy": 9.1,
+      "s": 1
+    }
+  },
   "gallery": [
     "f5386509d92497f60ca7c55c91b135e0",
     "fac727ff11dfeaebf77411c735eebc5d",
@@ -134,7 +156,9 @@
     },
     "cover.caption": {
       "dx": 0,
-      "dy": 27
+      "dy": 27,
+      "fs": 14,
+      "lh": 1.9
     },
     "cover.conj": {
       "dx": 0,
@@ -148,7 +172,7 @@
     },
     "cover.inviteLine": {
       "dx": 1,
-      "dy": 9
+      "dy": 3
     },
     "cover.name1": {
       "fs": 34,
