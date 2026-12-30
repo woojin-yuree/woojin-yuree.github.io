@@ -132,6 +132,10 @@
       "fs": 26,
       "lh": 1
     },
+    "cover.caption": {
+      "dx": 0,
+      "dy": 27
+    },
     "cover.conj": {
       "dx": 0,
       "dy": 0
@@ -143,8 +147,8 @@
       "lh": 0.95
     },
     "cover.inviteLine": {
-      "dx": 0,
-      "dy": -4
+      "dx": 1,
+      "dy": 9
     },
     "cover.name1": {
       "fs": 34,
